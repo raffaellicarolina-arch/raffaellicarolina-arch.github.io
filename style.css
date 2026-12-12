@@ -293,7 +293,7 @@ h2 {
 
 .pub-status-row {
     display: flex;
-    align-items: flex-start;
+    align-items: center;
     gap: 10px;
     margin-top: 6px;
     flex-wrap: wrap;
@@ -355,6 +355,11 @@ h2 {
     padding: 4px 12px;
     text-decoration: none;
     transition: color 0.2s, border-color 0.2s;
+}
+
+.pub-status-row .pub-pdf-btn {
+    font-size: 12px;
+    padding: 3px 10px;
 }
 
 .pub-pdf-btn:hover {
