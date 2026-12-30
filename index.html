@@ -51,7 +51,7 @@
                     <i class="fa-solid fa-envelope"></i> Email
                 </button>
                 <div class="email-tooltip" id="email-tooltip">
-                    craffaelli@ucsd.edu <span class="copy-msg" id="copy-msg"></span>
+                    <span id="email-addr"></span> <span class="copy-msg" id="copy-msg"></span>
                 </div>
             </div>
         </div>
@@ -167,11 +167,14 @@
             }
         });
 
+        var _u = 'craffaelli', _d = 'ucsd.edu';
+        document.getElementById('email-addr').textContent = _u + '@' + _d;
+
         function copyEmail(btn) {
             const tooltip = document.getElementById('email-tooltip');
             const msg = document.getElementById('copy-msg');
             tooltip.classList.toggle('visible');
-            navigator.clipboard.writeText('craffaelli@ucsd.edu').then(() => {
+            navigator.clipboard.writeText(_u + '@' + _d).then(() => {
                 msg.textContent = '✓ Copied!';
                 setTimeout(() => { msg.textContent = ''; }, 2000);
             });
