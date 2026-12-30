@@ -9,7 +9,7 @@ body {
     font-size: 17px;
     line-height: 1.7;
     color: #52616B;
-    background: #0B1F3A;
+    background: linear-gradient(135deg, #0B1F3A 0%, #132D52 50%, #0B1F3A 100%);
     min-height: 100vh;
     overflow-x: hidden;
 }
@@ -128,7 +128,7 @@ h1 {
     color: #1F2933;
     font-size: 15px;
     background: transparent;
-    transition: color 0.2s, border-color 0.2s;
+    transition: color 0.2s, border-color 0.2s, background 0.2s;
     cursor: pointer;
 }
 
@@ -139,6 +139,7 @@ h1 {
 .link-btn:hover {
     color: #2563eb;
     border-color: #2563eb;
+    background: rgba(37, 99, 235, 0.06);
     text-decoration: none;
 }
 
@@ -397,13 +398,22 @@ h2 {
 }
 
 .pub-abstract-text {
-    display: none;
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid #e8e8e8;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, margin-top 0.3s ease, padding-top 0.3s ease;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: 1px solid transparent;
     font-size: 14.5px;
     color: #52616B;
     line-height: 1.7;
+}
+
+.pub-abstract-text.open {
+    max-height: 800px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top-color: #e8e8e8;
 }
 
 /* Footer */
